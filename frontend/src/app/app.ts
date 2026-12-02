@@ -40,7 +40,7 @@ interface PatientAnalysis {
 })
 export class App implements OnInit {
 
-  private readonly apiUrl = 'http://127.0.0.1:5000/api';
+  private readonly apiUrl = 'api';
 
   sampleData: Record<string, any> | null = null;
 
