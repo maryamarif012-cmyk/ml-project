@@ -1,0 +1,58 @@
+diagnosis_column,diagnosis_category,encounters,early_readmissions,late_readmissions,no_readmissions,early_readmission_rate_pct
+diag_1,Blood and blood-forming diseases,1103,148,439,516,13.42
+diag_1,Circulatory system diseases,30336,3474,10816,16046,11.45
+diag_1,Congenital anomalies,51,4,12,35,7.84
+diag_1,Digestive system diseases,9208,966,3263,4979,10.49
+diag_1,"Endocrine, nutritional and metabolic diseases",11459,1465,4222,5772,12.78
+diag_1,External causes (E codes),1,0,0,1,0.0
+diag_1,Genitourinary system diseases,5078,549,1700,2829,10.81
+diag_1,Infectious and parasitic diseases,2768,317,944,1507,11.45
+diag_1,Injury and poisoning,6974,854,2237,3883,12.25
+diag_1,Mental disorders,2262,276,778,1208,12.2
+diag_1,Musculoskeletal and connective tissue diseases,4957,471,1471,3015,9.5
+diag_1,Neoplasms,3433,346,800,2287,10.08
+diag_1,Nervous system and sense-organ diseases,1211,125,384,702,10.32
+diag_1,"Pregnancy, childbirth and puerperium",687,42,113,532,6.11
+diag_1,Respiratory system diseases,10407,1112,4114,5181,10.69
+diag_1,Skin and subcutaneous tissue diseases,2530,250,967,1313,9.88
+diag_1,Supplementary factors / health services (V codes),1644,266,561,817,16.18
+diag_1,"Symptoms, signs and ill-defined conditions",7636,687,2720,4229,9.0
+diag_1,Unknown,21,5,4,12,23.81
+diag_2,Blood and blood-forming diseases,2926,281,1029,1616,9.6
+diag_2,Circulatory system diseases,31365,3462,11486,16417,11.04
+diag_2,Congenital anomalies,108,9,24,75,8.33
+diag_2,Digestive system diseases,3962,459,1334,2169,11.59
+diag_2,"Endocrine, nutritional and metabolic diseases",21017,2275,7029,11713,10.82
+diag_2,External causes (E codes),731,99,239,393,13.54
+diag_2,Genitourinary system diseases,7987,947,2909,4131,11.86
+diag_2,Infectious and parasitic diseases,1931,232,688,1011,12.01
+diag_2,Injury and poisoning,2428,278,675,1475,11.45
+diag_2,Mental disorders,2657,289,873,1495,10.88
+diag_2,Musculoskeletal and connective tissue diseases,1764,177,595,992,10.03
+diag_2,Neoplasms,2547,380,733,1434,14.92
+diag_2,Nervous system and sense-organ diseases,1286,161,385,740,12.52
+diag_2,"Pregnancy, childbirth and puerperium",415,17,46,352,4.1
+diag_2,Respiratory system diseases,10251,1098,3847,5306,10.71
+diag_2,Skin and subcutaneous tissue diseases,3596,491,1463,1642,13.65
+diag_2,Supplementary factors / health services (V codes),1805,182,588,1035,10.08
+diag_2,"Symptoms, signs and ill-defined conditions",4632,491,1528,2613,10.6
+diag_2,Unknown,358,29,74,255,8.1
+diag_3,Blood and blood-forming diseases,2490,286,891,1313,11.49
+diag_3,Circulatory system diseases,29918,3203,10887,15828,10.71
+diag_3,Congenital anomalies,96,9,28,59,9.38
+diag_3,Digestive system diseases,3572,439,1282,1851,12.29
+diag_3,"Endocrine, nutritional and metabolic diseases",26308,2749,8802,14757,10.45
+diag_3,External causes (E codes),1244,139,402,703,11.17
+diag_3,Genitourinary system diseases,6327,860,2373,3094,13.59
+diag_3,Infectious and parasitic diseases,1861,208,647,1006,11.18
+diag_3,Injury and poisoning,1946,225,573,1148,11.56
+diag_3,Mental disorders,3136,357,1085,1694,11.38
+diag_3,Musculoskeletal and connective tissue diseases,1915,204,647,1064,10.65
+diag_3,Neoplasms,1856,264,510,1082,14.22
+diag_3,Nervous system and sense-organ diseases,1766,211,562,993,11.95
+diag_3,"Pregnancy, childbirth and puerperium",309,11,56,242,3.56
+diag_3,Respiratory system diseases,6774,827,2521,3426,12.21
+diag_3,Skin and subcutaneous tissue diseases,2488,340,1011,1137,13.67
+diag_3,Supplementary factors / health services (V codes),3814,381,1378,2055,9.99
+diag_3,"Symptoms, signs and ill-defined conditions",4523,553,1552,2418,12.23
+diag_3,Unknown,1423,91,338,994,6.39

@@ -1,0 +1,4 @@
+,Predicted No Readmission,Predicted Late Readmission (>30 days),Predicted Early Readmission (<30 days)
+Actual No Readmission,6687,2344,1942
+Actual Late Readmission (>30 days),2342,2734,2033
+Actual Early Readmission (<30 days),652,666,954

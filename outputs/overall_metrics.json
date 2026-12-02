@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.5097278176279847,
+  "macro_f1": 0.44597169103964357,
+  "macro_precision": 0.4534192485734781,
+  "macro_recall": 0.4712940640653513,
+  "macro_roc_auc_ovr": 0.6771750948878844,
+  "training_records": 81412,
+  "testing_records": 20354,
+  "training_patients": 56990,
+  "testing_patients": 14528,
+  "patient_overlap": 0
+}

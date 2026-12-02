@@ -1,129 +1,624 @@
 
-<div class="container">
-  <h1>Diabetes Readmission Prediction</h1>
-  <p>
-    Enter patient info to request a prediction from the ML model.
-  </p>
+<div class="page">
 
-  <form #patientForm="ngForm" (ngSubmit)="predict()">
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="header-icon">✚</div>
+    <div>
+      <h1>Diabetes Readmission Prediction System</h1>
+      <p>Machine Learning Based Readmission Prediction and Patient Risk Analysis</p>
+    </div>
+  </header>
 
-    <label for="age">Age category</label>
-    <select id="age" name="age" [(ngModel)]="age" required>
-      <option value="[0-10)">0–10</option>
-      <option value="[10-20)">10–20</option>
-      <option value="[20-30)">20–30</option>
-      <option value="[30-40)">30–40</option>
-      <option value="[40-50)">40–50</option>
-      <option value="[50-60)">50–60</option>
-      <option value="[60-70)">60–70</option>
-      <option value="[70-80)">70–80</option>
-      <option value="[80-90)">80–90</option>
-      <option value="[90-100)">90–100</option>
-    </select>
+  <!-- PATIENT FORM -->
+  <section class="panel">
 
-    <label for="gender">Gender</label>
-    <select id="gender" name="gender" [(ngModel)]="gender" required>
-      <option value="Female">Female</option>
-      <option value="Male">Male</option>
-      <option value="Unknown/Invalid">Unknown/Invalid</option>
-    </select>
+    <div class="section-heading">
+      <span class="heading-icon">👤</span>
+      <div>
+        <h2>Patient Information</h2>
+        <p>Enter patient details to predict readmission and view personalized analysis.</p>
+      </div>
+    </div>
 
-    <label for="admissionType">Admission type ID</label>
-    <select
-      id="admissionType"
-      name="admission_type_id"
-      [(ngModel)]="admissionType"
-      required>
-      <option [ngValue]="1">1 - Emergency</option>
-      <option [ngValue]="2">2 - Urgent</option>
-      <option [ngValue]="3">3 - Elective</option>
-      <option [ngValue]="4">4 - Newborn</option>
-      <option [ngValue]="5">5 - Not Available</option>
-      <option [ngValue]="6">6 - Null</option>
-      <option [ngValue]="7">7 - Trauma Center</option>
-      <option [ngValue]="8">8 - Not Mapped</option>
-    </select>
+    <form #patientForm="ngForm" (ngSubmit)="predict()">
 
-    <label for="inpatient">Number of inpatient visits</label>
-    <input
-      id="inpatient"
-      name="number_inpatient"
-      type="number"
-      min="0"
-      step="1"
-      [(ngModel)]="inpatient"
-      required>
+      <!-- PERSONAL INFORMATION -->
+      <h3 class="form-subheading">Personal Information</h3>
 
-    <label for="emergency">Number of emergency visits</label>
-    <input
-      id="emergency"
-      name="number_emergency"
-      type="number"
-      min="0"
-      step="1"
-      [(ngModel)]="emergency"
-      required>
+      <div class="form-grid">
+        <div class="field">
+          <label>Age Category *</label>
+          <select name="age" [(ngModel)]="patient.age" required>
+            <option value="">Select age category</option>
+            <option value="[0-10)">0–10</option>
+            <option value="[10-20)">10–20</option>
+            <option value="[20-30)">20–30</option>
+            <option value="[30-40)">30–40</option>
+            <option value="[40-50)">40–50</option>
+            <option value="[50-60)">50–60</option>
+            <option value="[60-70)">60–70</option>
+            <option value="[70-80)">70–80</option>
+            <option value="[80-90)">80–90</option>
+            <option value="[90-100)">90–100</option>
+          </select>
+        </div>
 
-    <label for="outpatient">Number of outpatient visits</label>
-    <input
-      id="outpatient"
-      name="number_outpatient"
-      type="number"
-      min="0"
-      step="1"
-      [(ngModel)]="outpatient"
-      required>
+        <div class="field">
+          <label>Gender *</label>
+          <select name="gender" [(ngModel)]="patient.gender" required>
+            <option value="">Select gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Unknown/Invalid">Unknown/Invalid</option>
+          </select>
+        </div>
+      </div>
 
-    <p class="note">
-      Prototype: this request uses a sample dataset record as its base
-      and replaces the six displayed fields. This is not a complete
-      patient assessment or a clinically validated prediction.
-    </p>
+      <!-- HOSPITAL INFORMATION -->
+      <h3 class="form-subheading">Hospital Visit Information</h3>
 
-    <button
-      type="submit"
-      [disabled]="loading || loadingSample">
-      {{ loading
-          ? 'Predicting...'
-          : loadingSample
-            ? 'Loading patient data...'
-            : 'Predict Readmission' }}
-    </button>
-  </form>
+      <div class="form-grid">
+        <div class="field">
+          <label>Admission Type *</label>
+          <select name="admission_type_id"
+                  [(ngModel)]="patient.admission_type_id" required>
+            <option [ngValue]="null">Select admission type</option>
+            <option [ngValue]="1">1 - Emergency</option>
+            <option [ngValue]="2">2 - Urgent</option>
+            <option [ngValue]="3">3 - Elective</option>
+            <option [ngValue]="4">4 - Newborn</option>
+            <option [ngValue]="5">5 - Not Available</option>
+            <option [ngValue]="6">6 - Null</option>
+            <option [ngValue]="7">7 - Trauma Center</option>
+            <option [ngValue]="8">8 - Not Mapped</option>
+          </select>
+        </div>
 
-  <!-- Loading message below the button -->
-  <div *ngIf="loading" class="note" aria-live="polite">
-    Generating prediction, please wait...
+        <div class="field">
+          <label>Time in Hospital (days) *</label>
+          <input type="number" min="1" max="14"
+                 name="time_in_hospital"
+                 [(ngModel)]="patient.time_in_hospital" required>
+        </div>
+
+        <div class="field">
+          <label>Previous Inpatient Visits</label>
+          <input type="number" min="0" step="1"
+                 name="number_inpatient"
+                 [(ngModel)]="patient.number_inpatient">
+        </div>
+
+        <div class="field">
+          <label>Previous Emergency Visits</label>
+          <input type="number" min="0" step="1"
+                 name="number_emergency"
+                 [(ngModel)]="patient.number_emergency">
+        </div>
+
+        <div class="field">
+          <label>Previous Outpatient Visits</label>
+          <input type="number" min="0" step="1"
+                 name="number_outpatient"
+                 [(ngModel)]="patient.number_outpatient">
+        </div>
+      </div>
+
+      <!-- DIAGNOSIS INFORMATION -->
+      <h3 class="form-subheading">Diagnosis Information</h3>
+
+      <p class="helper">
+        Enter the patient's ICD-9 diagnosis codes. For example, 428 represents
+        heart failure. Use the codes recorded for the current encounter.
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Primary Diagnosis (diag_1) *</label>
+          <input name="diag_1"
+                 [(ngModel)]="patient.diag_1"
+                 placeholder="Example: 428"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Secondary Diagnosis (diag_2)</label>
+          <input name="diag_2"
+                 [(ngModel)]="patient.diag_2"
+                 placeholder="Example: 250.00">
+        </div>
+
+        <div class="field">
+          <label>Third Diagnosis (diag_3)</label>
+          <input name="diag_3"
+                 [(ngModel)]="patient.diag_3"
+                 placeholder="Example: 401.9">
+        </div>
+      </div>
+
+      <!-- MEDICATION INFORMATION -->
+      <h3 class="form-subheading">Medication Information</h3>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Insulin</label>
+          <select name="insulin" [(ngModel)]="patient.insulin">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Metformin</label>
+          <select name="metformin" [(ngModel)]="patient.metformin">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Glipizide</label>
+          <select name="glipizide" [(ngModel)]="patient.glipizide">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Glyburide</label>
+          <select name="glyburide" [(ngModel)]="patient.glyburide">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Glimepiride</label>
+          <select name="glimepiride" [(ngModel)]="patient.glimepiride">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Pioglitazone</label>
+          <select name="pioglitazone" [(ngModel)]="patient.pioglitazone">
+            <option value="No">No</option>
+            <option value="Steady">Steady</option>
+            <option value="Up">Increased</option>
+            <option value="Down">Decreased</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Was Medication Changed?</label>
+          <select name="change" [(ngModel)]="patient.change">
+            <option value="No">No</option>
+            <option value="Ch">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Diabetes Medication Prescribed?</label>
+          <select name="diabetesMed" [(ngModel)]="patient.diabetesMed">
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prototype-note">
+        <strong>Prototype Notice:</strong>
+        This is a research and educational system, not a clinical diagnosis.
+        Some model features not collected in this form are currently supplied
+        from a dataset template and must be reviewed before interpreting predictions.
+      </div>
+
+      <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+      </div>
+
+      <button class="predict-button" type="submit"
+              [disabled]="loading || loadingSample || patientForm.invalid">
+        {{ loading ? 'Generating Analysis...' :
+           loadingSample ? 'Loading...' : '✚ Predict Readmission' }}
+      </button>
+
+    </form>
+  </section>
+
+  <!-- RESULTS: APPEAR AFTER PREDICTION -->
+  <div *ngIf="result">
+
+    <!-- PREDICTION RESULT -->
+    <section class="panel result-panel">
+
+      <div class="section-heading">
+        <span class="heading-icon">📊</span>
+        <div>
+          <h2>Prediction Result</h2>
+          <p>Analysis for the entered patient.</p>
+        </div>
+      </div>
+
+      <div class="result-grid">
+
+        <div class="result-box outcome-box">
+          <h3>Predicted Outcome</h3>
+          <div class="outcome-text">
+            {{ result.predicted_class_name }}
+          </div>
+          <p>Model prediction for this patient.</p>
+        </div>
+
+        <div class="result-box">
+          <h3>Class Probabilities</h3>
+
+          <div class="probability-row">
+            <span>No Readmission</span>
+            <strong>
+              {{ getClassProbability('No Readmission') * 100 | number:'1.1-2' }}%
+            </strong>
+          </div>
+
+          <div class="probability-row">
+            <span>Late Readmission</span>
+            <strong>
+              {{ getClassProbability('Late Readmission (>30 days)') * 100 | number:'1.1-2' }}%
+            </strong>
+          </div>
+
+          <div class="probability-row">
+            <span>Early Readmission</span>
+            <strong>
+              {{ getClassProbability('Early Readmission (<30 days)') * 100 | number:'1.1-2' }}%
+            </strong>
+          </div>
+        </div>
+
+        <div class="result-box risk-box">
+          <h3>Risk Classification</h3>
+          <span class="risk-badge" [ngClass]="getRiskClass()">
+            {{ result.risk_level }} Risk
+          </span>
+          <div class="risk-percentage">
+            {{ result.any_readmission_probability * 100 | number:'1.1-2' }}%
+          </div>
+          <p>Probability of any readmission.</p>
+        </div>
+
+      </div>
+
+      <p class="notice">{{ result.notice }}</p>
+
+    </section>
+
+    <!-- SIX NOVELTIES -->
+    <section class="panel">
+
+      <div class="section-heading">
+        <span class="heading-icon">🧪</span>
+        <div>
+          <h2>Research Novelties – Patient Analysis</h2>
+          <p>Insights generated using patient information and model evaluation.</p>
+        </div>
+      </div>
+
+      <div *ngIf="loadingAnalysis" class="loading-message">
+        Generating patient-specific analysis...
+      </div>
+
+      <div *ngIf="analysisError" class="error">
+        {{ analysisError }}
+      </div>
+
+      <!-- NOVELTY 1 -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">1</span>
+          <div>
+            <h3>Patient-Level Data Separation</h3>
+            <p>Prevents the same patient from appearing in training and testing data.</p>
+          </div>
+        </div>
+
+        <div class="mini-grid" *ngIf="overallMetrics">
+          <div>
+            <span>Training Patients</span>
+            <strong>{{ overallMetrics.training_patients | number }}</strong>
+          </div>
+          <div>
+            <span>Testing Patients</span>
+            <strong>{{ overallMetrics.testing_patients | number }}</strong>
+          </div>
+          <div>
+            <span>Patient Overlap</span>
+            <strong>{{ overallMetrics.patient_overlap }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- NOVELTY 2 -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">2</span>
+          <div>
+            <h3>Age-Group Performance Evaluation</h3>
+            <p>
+              Performance of the model for the entered patient's age group:
+              <strong>{{ getAgeGroup() }}</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="mini-grid" *ngIf="getAgeGroupMetrics() as ageMetric">
+          <div>
+            <span>Encounters</span>
+            <strong>{{ ageMetric.encounters | number }}</strong>
+          </div>
+          <div>
+            <span>Macro F1</span>
+            <strong>{{ ageMetric.macro_f1 | number:'1.3-3' }}</strong>
+          </div>
+          <div>
+            <span>ROC-AUC</span>
+            <strong>{{ ageMetric.macro_roc_auc_ovr | number:'1.3-3' }}</strong>
+          </div>
+        </div>
+
+        <p *ngIf="!getAgeGroupMetrics()" class="helper">
+          Age-group evaluation is not available.
+        </p>
+      </article>
+
+      <!-- NOVELTY 3 -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">3</span>
+          <div>
+            <h3>Three-Level Readmission Risk Classification</h3>
+            <p>Risk category calculated from this patient's predicted probability.</p>
+          </div>
+        </div>
+
+        <div class="risk-result">
+          <span class="risk-badge" [ngClass]="getRiskClass()">
+            {{ result.risk_level }} Risk
+          </span>
+          <strong>
+            {{ result.any_readmission_probability * 100 | number:'1.1-2' }}%
+          </strong>
+        </div>
+      </article>
+
+      <!-- NOVELTY 4 -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">4</span>
+          <div>
+            <h3>Three-Class Readmission Prediction</h3>
+            <p>Predicted outcome for the entered patient.</p>
+          </div>
+        </div>
+
+        <div class="class-result">
+          <div>
+            <span>Predicted class</span>
+            <strong>{{ result.predicted_class_name }}</strong>
+          </div>
+          <div>
+            <span>Accuracy (overall test set)</span>
+            <strong>
+              {{ overallMetrics?.accuracy * 100 | number:'1.2-2' }}%
+            </strong>
+          </div>
+          <div>
+            <span>Macro F1 (overall test set)</span>
+            <strong>
+              {{ overallMetrics?.macro_f1 | number:'1.3-3' }}
+            </strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- NOVELTY 5: DIAGNOSIS-BASED READMISSION ANALYSIS -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">5</span>
+          <div>
+            <h3>Diagnosis-Based Readmission Analysis</h3>
+            <p>
+              We investigate which medical conditions are associated
+              with higher hospital readmission rates.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagnosis-list">
+          <div>
+            <span>Primary diagnosis</span>
+            <strong>{{ patient.diag_1 || 'Not entered' }}</strong>
+          </div>
+
+          <div>
+            <span>Secondary diagnosis</span>
+            <strong>{{ patient.diag_2 || 'Not entered' }}</strong>
+          </div>
+
+          <div>
+            <span>Third diagnosis</span>
+            <strong>{{ patient.diag_3 || 'Not entered' }}</strong>
+          </div>
+        </div>
+
+        <div class="analysis-results">
+          <h4>Historical Readmission Patterns</h4>
+
+          <p *ngIf="loadingAnalysis">
+            Analyzing diagnosis patterns...
+          </p>
+
+          <div *ngIf="!loadingAnalysis && patientAnalysis?.diagnoses?.length">
+            <div
+              class="insight-row"
+              *ngFor="let item of patientAnalysis?.diagnoses"
+            >
+              <span>
+                {{ item.category }}
+                <small *ngIf="item.code"> ({{ item.code }})</small>
+              </span>
+
+              <strong>
+                {{ item.early_readmission_rate_pct }}%
+              </strong>
+            </div>
+
+            <small>
+              Percentages represent historical early readmission rates
+              for matching diagnosis groups in the dataset. These patterns
+              indicate associations, not causes.
+            </small>
+          </div>
+
+          <p
+            *ngIf="!loadingAnalysis && !patientAnalysis?.diagnoses?.length"
+            class="helper"
+          >
+            No sufficient historical diagnosis data was found for
+            the entered codes.
+          </p>
+        </div>
+      </article>
+
+      <!-- NOVELTY 6: MEDICATION-RELATED READMISSION ANALYSIS -->
+      <article class="novelty-card">
+        <div class="novelty-title">
+          <span class="number">6</span>
+          <div>
+            <h3>Medication-Related Readmission Analysis</h3>
+            <p>
+              We investigate whether different medication patterns
+              are associated with hospital readmission.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagnosis-list">
+          <div>
+            <span>Insulin</span>
+            <strong>{{ patient.insulin }}</strong>
+          </div>
+
+          <div>
+            <span>Metformin</span>
+            <strong>{{ patient.metformin }}</strong>
+          </div>
+
+          <div>
+            <span>Glipizide</span>
+            <strong>{{ patient.glipizide }}</strong>
+          </div>
+
+          <div>
+            <span>Glyburide</span>
+            <strong>{{ patient.glyburide }}</strong>
+          </div>
+
+          <div>
+            <span>Glimepiride</span>
+            <strong>{{ patient.glimepiride }}</strong>
+          </div>
+
+          <div>
+            <span>Pioglitazone</span>
+            <strong>{{ patient.pioglitazone }}</strong>
+          </div>
+
+          <div>
+            <span>Medication Changed</span>
+            <strong>{{ patient.change === 'Ch' ? 'Yes' : 'No' }}</strong>
+          </div>
+
+          <div>
+            <span>Diabetes Medication</span>
+            <strong>{{ patient.diabetesMed }}</strong>
+          </div>
+        </div>
+
+        <div class="analysis-results">
+          <h4>Historical Medication Patterns</h4>
+
+          <p *ngIf="loadingAnalysis">
+            Analyzing medication patterns...
+          </p>
+
+          <div *ngIf="!loadingAnalysis && patientAnalysis?.medications?.length">
+            <div
+              class="insight-row"
+              *ngFor="let item of medicationInsights"
+            >
+              <span>{{ item.medication }}</span>
+
+              <strong>
+                {{ item.early_readmission_rate_pct }}%
+              </strong>
+            </div>
+
+            <small>
+              Percentages represent historical early readmission rates
+              among matching medication groups in the dataset.
+              These patterns indicate associations, not causes.
+            </small>
+          </div>
+
+          <p
+            *ngIf="!loadingAnalysis && !patientAnalysis?.medications?.length"
+            class="helper"
+          >
+            No sufficient historical medication data was found
+            for the entered medication profile.
+          </p>
+        </div>
+      </article>
+
+      <!-- OVERALL PERFORMANCE -->
+      <div class="overall-performance" *ngIf="overallMetrics">
+        <div>
+          <h3>Overall Model Performance</h3>
+          <p>Evaluation on the independent patient-level test dataset.</p>
+        </div>
+
+        <div class="performance-values">
+          <div>
+            <strong>{{ overallMetrics.accuracy * 100 | number:'1.2-2' }}%</strong>
+            <span>Accuracy</span>
+          </div>
+          <div>
+            <strong>{{ overallMetrics.macro_f1 | number:'1.3-3' }}</strong>
+            <span>Macro F1</span>
+          </div>
+          <div>
+            <strong>{{ overallMetrics.macro_roc_auc_ovr | number:'1.3-3' }}</strong>
+            <span>ROC-AUC</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
   </div>
 
-  <!-- Error message -->
-  <div *ngIf="errorMessage" class="note error" role="alert">
-    <strong>Message:</strong> {{ errorMessage }}
-  </div>
+  <footer>
+    Diabetes Readmission Prediction System · Research Prototype
+  </footer>
 
-  <!-- Prediction result below the button -->
-  <div
-    *ngIf="result"
-    class="result-card"
-    aria-live="polite">
-
-    <h2>Prediction Result</h2>
-
-    <p>
-      <strong>Result:</strong>
-      {{ result.interpretation }}
-    </p>
-
-    <p>
-      <strong>Early readmission probability:</strong>
-      {{ result.early_readmission_probability * 100 | number:'1.2-2' }}%
-    </p>
-
-    <p>
-      <strong>Predicted class:</strong>
-      {{ result.predicted_class }}
-    </p>
-
-    <p>{{ result.notice }}</p>
-  </div>
 </div>
